@@ -119,6 +119,12 @@ SNAPSHOT_PATHS=(
     "$CONFIG/Kvantum"
     "$CONFIG/qt5ct"
     "$CONFIG/qt6ct"
+    # Live-merged by render-theme.lua: the generated keys come back from a
+    # render, but the keys the applications own -- dialog geometry, view
+    # settings, the terminal to launch -- exist nowhere else.
+    "$CONFIG/kdeglobals"
+    "$CONFIG/konsolerc"
+    "$CONFIG/dolphinrc"
     "$CONFIG/gtk-3.0"
     "$CONFIG/gtk-4.0"
     "$CONFIG/xsettingsd"
@@ -131,6 +137,13 @@ SNAPSHOT_PATHS=(
     "$DATA/waybar"
     "$DATA/rofi"
     "$DATA/themes"
+    # Konsole keeps profiles and schemes in data, not config. The generated
+    # pair is disposable, but any profile edited through Konsole's UI lives
+    # only here.
+    "$DATA/konsole"
+    # The dock layout dolphin-layout.sh patches: a base64 QMainWindow blob no
+    # config file expresses, rewritten by Dolphin on exit.
+    "$STATE/dolphinstaterc"
     .gtkrc-2.0
     .zshenv
     .zshrc
