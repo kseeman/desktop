@@ -328,7 +328,7 @@ install_hypr_configs
 
 install_desktop_session
 
-# All three write generated files outside the repo.
+# These write generated files outside the repo.
 install_theme
 
 install_greeter_config
