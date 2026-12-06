@@ -130,6 +130,17 @@ switch() {
         echo "This rice uses different programs, which a reload cannot swap."
         echo "Log out and back in to pick them up."
     fi
+
+    # The login screen reads a root-owned copy of the rendered greeter.toml,
+    # which a switch cannot update without a password prompt mid-switch. Print
+    # the command instead: a switch always changes the colours, so the live
+    # copy is always stale at this point, and the choice to apply it stays
+    # explicit.
+    if [[ -d /var/lib/noctalia-greeter ]]; then
+        echo ""
+        echo "The login screen keeps the previous colours until you run:"
+        echo "  sudo install -m 644 '${XDG_CACHE_HOME:-$HOME/.cache}/dotfiles/theme/greeter.toml' /var/lib/noctalia-greeter/greeter.toml"
+    fi
 }
 
 case "${1:-list}" in
