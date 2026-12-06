@@ -137,9 +137,9 @@ SNAPSHOT_PATHS=(
     "$DATA/waybar"
     "$DATA/rofi"
     "$DATA/themes"
-    # Konsole keeps profiles and schemes in data, not config. The generated
-    # pair is disposable, but any profile edited through Konsole's UI lives
-    # only here.
+    # Konsole keeps profiles and schemes in data, not config. The scheme
+    # comes back from a render, but the profile is merged -- any key Konsole's
+    # own UI writes to it lives only here.
     "$DATA/konsole"
     # The dock layout dolphin-layout.sh patches: a base64 QMainWindow blob no
     # config file expresses, rewritten by Dolphin on exit.

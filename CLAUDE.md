@@ -735,9 +735,10 @@ in their settings menus — so `dolphinrc.in` and `konsolerc.in` pin it back to
 `rice`, or a one-off pick there sticks across every later rice.
 
 **The fonts are kdeglobals keys too**: Cantarell for the UI, the dotfiles'
-CaskaydiaCove Nerd Font Mono for anything fixed-width, so Dolphin's lists and
-its terminal panel agree with kitty. `cantarell-fonts` is this repo's package;
-the mono font is the dotfiles', installed before this repo ever runs.
+CaskaydiaCove Nerd Font Mono for anything fixed-width, so monospaced text in
+KDE apps agrees with kitty — the terminal panel's own font comes from the
+generated Konsole profile, not from `fixed=`. `cantarell-fonts` is this repo's
+package; the mono font is the dotfiles', installed before this repo ever runs.
 
 **Kvantum overrules all of it**, because it colours widgets from its own SVG
 rather than from any palette. So the theme is generated too: `kvantum-theme.*.in`

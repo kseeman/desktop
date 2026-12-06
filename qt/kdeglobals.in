@@ -113,10 +113,11 @@ DecorationHover=@accent:rgb@
 [General]
 ColorScheme=rice
 AccentColor=@accent:rgb@
-# The fonts KDE applications use: Cantarell for the UI, and for anything
-# fixed-width the dotfiles' terminal font, so Dolphin's lists and its terminal
-# panel agree with kitty. QFont::toString strings, which is what KDE writes
-# back itself.
+# The fonts KDE applications use: Cantarell for the UI, the dotfiles'
+# terminal font for anything fixed-width. The terminal panel is not what
+# fixed= is for -- the konsolepart takes its font from the generated profile;
+# this covers everything else monospaced. QFont::toString strings, which is
+# what KDE writes back itself.
 font=Cantarell,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 menuFont=Cantarell,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 toolBarFont=Cantarell,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
