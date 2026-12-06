@@ -311,6 +311,10 @@ local BASE = {
     -- KDE applications (Dolphin, Ark, Gwenview) read kdeglobals and ignore the
     -- qt*ct palette entirely.
     { src = "qt/kdeglobals.in", out = "$XDG_CONFIG_HOME/kdeglobals", merge = true },
+    -- Dolphin keeps its own scheme name, which outranks the global one the
+    -- moment anything writes it; pinning it keeps a one-off pick in Dolphin's
+    -- settings from sticking across every later rice.
+    { src = "qt/dolphinrc.in", out = "$XDG_CONFIG_HOME/dolphinrc", merge = true },
 
     -- Konsole is installed for the konsolepart Dolphin's terminal panel
     -- loads. The part reads konsolerc's DefaultProfile, the profile names the
