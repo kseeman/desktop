@@ -165,6 +165,7 @@ restore_app_state() {
     local tree
     for tree in \
         ".claude:$HOME/.claude" \
+        ".vaults:$HOME/.vaults" \
         "config:$XDG_CONFIG" \
         ".xlcore:$HOME/.xlcore" \
         "lutris:$XDG_DATA/lutris" \
