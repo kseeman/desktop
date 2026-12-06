@@ -1,0 +1,41 @@
+# Pacman manifest for apps.sh — everything this box runs that is not the
+# desktop itself. One package per line; blank lines and # comments ignored.
+#
+# Deliberately in this repo and not the dotfiles: the dotfiles reach every
+# machine, including the work Mac, and stay purely editor/shell/terminal.
+# This repo is cloned by exactly one box, so its manifests can name what that
+# box actually does.
+
+# Containers: the torrent stack and the local service containers both run on
+# compose. apps.sh enables the daemon and joins the docker group.
+docker
+docker-compose
+
+# Mesh VPN into the homelab (familyserver). `sudo tailscale up` after install
+# is interactive and left to the user.
+tailscale
+
+# gh, used by the git tooling and the Claude Code harness.
+github-cli
+
+# .NET and Azure Functions development; the functions core tools binary itself
+# is AUR (apps-aur.txt).
+dotnet-sdk
+
+go
+
+# Python project/tool runner; python itself is in the dotfiles' manifest.
+uv
+
+# --restore-from depends on it, and base CachyOS does not guarantee it.
+rsync
+
+# Games. Lutris carries the FFXI and Battle.net installs under ~/Games; their
+# data and the Lutris state come back via --restore-from, not from a manifest.
+lutris
+wine
+winetricks
+
+# Needs the multilib repo, which apps.sh checks for before installing
+# anything; CachyOS ships it enabled.
+steam

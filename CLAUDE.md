@@ -8,6 +8,13 @@ The Lua-native Hyprland desktop that replaced HyDE — the bar, rices and palett
 the session entry, theming of everything else that carries a colour — and the
 snapshot tooling that made replacing it reversible. Arch-based Linux only.
 
+Since the 2026-12 wipe preparation it is also the box's restoration repo:
+`apps.sh` and `packages/apps-*.txt` carry the machine's apps (dev and
+infrastructure tooling, games), their services, and the `--restore-from`
+path for app state. That lives here and not in the dotfiles deliberately —
+the dotfiles reach every machine, the work Mac included, and stay purely
+editor/shell/terminal, while this repo is cloned by exactly one box.
+
 It used to live at `os/linux/desktop/` in the dotfiles repo and was extracted
 with its history, so older commits and messages name that path.
 

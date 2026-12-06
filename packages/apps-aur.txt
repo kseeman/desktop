@@ -1,0 +1,15 @@
+# AUR half of the apps.sh manifest (see apps-pacman.txt for why this lives
+# here and not in the dotfiles). Installed with paru, falling back to yay;
+# skipped with a message when neither is present.
+
+# Desktop app and CLI. The torrent stack's start.sh resolves its WireGuard
+# secrets through `op run`, so the CLI is load-bearing, not a convenience.
+1password
+1password-cli
+
+# `func`, for running Azure Functions locally.
+azure-functions-core-tools-bin
+
+# XIVLauncher for FFXIV. Its state (ffxivConfig, Dalamud, accounts) lives in
+# ~/.xlcore and comes back via --restore-from; the game client re-downloads.
+xivlauncher
