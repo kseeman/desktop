@@ -1,0 +1,18 @@
+# The Konsole profile, generated from lib/palette.lua by render-theme.lua.
+#
+# Merged rather than written whole: Konsole rewrites a profile itself whenever
+# its settings UI touches one, and the scrollback and input knobs it writes are
+# its own. Only the keys below are pinned.
+#
+# The font is spelled out rather than coming from a look knob because it is the
+# decision the dotfiles already made for kitty: terminal text is CaskaydiaCove
+# Nerd Font Mono. The value is QFont::toString output, which is what Konsole
+# writes back itself.
+
+[General]
+Name=rice
+Parent=FALLBACK/
+
+[Appearance]
+ColorScheme=rice
+Font=CaskaydiaCove Nerd Font Mono,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0

@@ -1,0 +1,15 @@
+# Merged into konsolerc, which Konsole owns and rewrites -- window sizes, menu
+# and toolbar state. Only the keys below are pinned.
+#
+# DefaultProfile is the one profile the konsolepart in Dolphin's terminal panel
+# reads: the part has no profile UI of its own, so naming the generated profile
+# here is what themes that panel.
+
+[Desktop Entry]
+DefaultProfile=rice.profile
+
+# The scheme name has to be here as well as in kdeglobals, for the reason
+# kdeglobals.in gives: an application-level name left behind outranks the
+# global one.
+[UiSettings]
+ColorScheme=rice

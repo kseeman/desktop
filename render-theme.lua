@@ -138,6 +138,7 @@ local ENV = {
     THEME_DIR = paths.theme,
     XDG_CACHE_HOME = os.getenv("XDG_CACHE_HOME") or (os.getenv("HOME") .. "/.cache"),
     XDG_CONFIG_HOME = os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config"),
+    XDG_DATA_HOME = os.getenv("XDG_DATA_HOME") or (os.getenv("HOME") .. "/.local/share"),
     HOME = os.getenv("HOME"),
 }
 
@@ -310,6 +311,14 @@ local BASE = {
     -- KDE applications (Dolphin, Ark, Gwenview) read kdeglobals and ignore the
     -- qt*ct palette entirely.
     { src = "qt/kdeglobals.in", out = "$XDG_CONFIG_HOME/kdeglobals", merge = true },
+
+    -- Konsole is installed for the konsolepart Dolphin's terminal panel
+    -- loads. The part reads konsolerc's DefaultProfile, the profile names the
+    -- scheme, and the scheme carries the colours -- so all three are
+    -- generated, into the data directory where Konsole looks for both.
+    { src = "qt/konsole-colorscheme.in", out = "$XDG_DATA_HOME/konsole/rice.colorscheme" },
+    { src = "qt/konsole-profile.in", out = "$XDG_DATA_HOME/konsole/rice.profile", merge = true },
+    { src = "qt/konsolerc.in", out = "$XDG_CONFIG_HOME/konsolerc", merge = true },
 
     -- Non-KDE Qt applications read qt5ct/qt6ct instead. One scheme serves both.
     { src = "qt/qtct-colors.conf.in", out = "$XDG_CONFIG_HOME/qt-color-schemes/rice.conf" },
