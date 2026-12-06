@@ -29,6 +29,29 @@ Pick the session once at the greeter; sddm remembers it.
 The session names this checkout's path, so if you move it, run `install.sh`
 again.
 
+## Apps
+
+`apps.sh` is the rest of the machine — everything this box runs that is not
+the desktop itself. It installs the development and infrastructure tooling
+(docker with its service and group, tailscale into the homelab, the .NET/Azure
+toolchain, 1Password and its CLI, `bd` and `claude`) and the games (Lutris,
+wine, Steam, XIVLauncher), from `packages/apps-{pacman,aur}.txt`:
+
+```sh
+~/Repos/desktop/apps.sh               # --dry-run to see what it would do
+~/Repos/desktop/apps.sh '--restore-from=/run/media/<user>/<backup drive>/<backup dir>'
+```
+
+`--restore-from` rsyncs app state back from a pre-wipe backup — `~/.claude`,
+machine-local `~/.config` entries, `~/.xlcore`, Lutris state, `~/Games`, and
+the torrent stack (minus its data) — and never overwrites files newer on the
+machine. Repo checkouts are not its to restore; clone those. It ends by
+printing the steps that stay manual: re-login for the docker group,
+`sudo tailscale up`, `op signin`, then `~/torrent-stack/start.sh`.
+
+These live here and not in the dotfiles on purpose: the dotfiles reach every
+machine, including the work Mac, and stay purely editor/shell/terminal.
+
 ## Uninstall
 
 ```sh
@@ -71,7 +94,8 @@ render-theme.lua    renders *.in templates from the active palette
 qt/ wlogout/        templates for the rest of the generated configs
 session/            the login session entry template
 hyde/               HyDE's user-tier files, kept but inert
-packages/           pacman and AUR manifests
+packages/           pacman and AUR manifests; apps-*.txt belong to apps.sh
+apps.sh             the box's apps and services, and --restore-from a backup
 ```
 
 `CLAUDE.md` holds the reasoning behind most of this — read it before changing
