@@ -30,7 +30,9 @@ gnupg
 #   hyprquery-git, hyprland-guiutils   HyDE dependencies — its installer's job
 #                                      (and hyprquery-git is chaotic-aur, not a
 #                                      standard Arch repo)
-#   dolphin and other applications     app choices with no configuration here
+#   applications without config here   app choices are apps.sh's manifests;
+#                                      dolphin and konsole are below because
+#                                      this repo configures and themes them
 
 # Session core
 hyprland
@@ -80,3 +82,20 @@ kvantum
 kvantum-qt5
 qt5ct
 qt6ct
+
+# -----------------------------------------------------------------------------
+# KDE applications
+# -----------------------------------------------------------------------------
+#
+# Here rather than in apps.sh because this repo configures them: kdeglobals,
+# the Kvantum theme and the generated Konsole profile are all rendered from
+# the palette by render-theme.lua.
+dolphin
+# Not the terminal -- kitty is that, and the dotfiles install it. Konsole is
+# here for konsolepart, which Dolphin's embedded terminal panel (F4) loads,
+# themed through the generated profile so it matches kitty.
+konsole
+# The UI font kdeglobals names for KDE applications. The fixed-width font it
+# names, CaskaydiaCove Nerd Font Mono, comes from the dotfiles manifest
+# (kitty's font, installed before this repo).
+cantarell-fonts
