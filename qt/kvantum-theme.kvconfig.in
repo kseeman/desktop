@@ -9,7 +9,7 @@ attach_active_tab=true
 composite=true
 menu_shadow_depth=7
 tooltip_shadow_depth=0
-splitter_width=7
+splitter_width=3
 check_size=16
 slider_width=4
 slider_handle_width=18
@@ -282,6 +282,19 @@ inherits=PanelButtonCommand
 frame=false
 interior=false
 indicator.element=resize-grip
+indicator.size=0
+
+# Not in the original, which draws splitters and dock separators as nothing at
+# all -- a 7px gap of plain window background. Between two dark surfaces, such
+# as Dolphin's view and its terminal panel, that reads as one undivided
+# surface, so the handle gets a visible interior: a quiet one at rest and the
+# accent under the pointer, which is also what says it can be dragged.
+[Splitter]
+inherits=PanelButtonCommand
+frame=false
+interior=true
+interior.element=splitter
+indicator.element=splitter-grip
 indicator.size=0
 
 [Toolbar]

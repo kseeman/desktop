@@ -113,6 +113,16 @@ DecorationHover=@accent:rgb@
 [General]
 ColorScheme=rice
 AccentColor=@accent:rgb@
+# The fonts KDE applications use: Cantarell for the UI, the dotfiles'
+# terminal font for anything fixed-width. The terminal panel is not what
+# fixed= is for -- the konsolepart takes its font from the generated profile;
+# this covers everything else monospaced. QFont::toString strings, which is
+# what KDE writes back itself.
+font=Cantarell,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+menuFont=Cantarell,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+toolBarFont=Cantarell,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+smallestReadableFont=Cantarell,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+fixed=CaskaydiaCove Nerd Font Mono,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 
 [UiSettings]
 # KDE reads the scheme name from here as well as [General]; leaving the old

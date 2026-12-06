@@ -729,7 +729,16 @@ isolated `XDG_CONFIG_HOME` holding a palette-driven qt6ct scheme and
 **KDE ignores a colour scheme that is not named.** With the `[Colors:*]`
 sections present but no `ColorScheme=` key, Dolphin silently keeps its defaults
 — which reads as a theme that simply does not apply. Both `[General]` and
-`[UiSettings]` carry the name.
+`[UiSettings]` carry the name. An application-level name also outranks the
+global one, and Dolphin and Konsole write their own whenever a scheme is picked
+in their settings menus — so `dolphinrc.in` and `konsolerc.in` pin it back to
+`rice`, or a one-off pick there sticks across every later rice.
+
+**The fonts are kdeglobals keys too**: Cantarell for the UI, the dotfiles'
+CaskaydiaCove Nerd Font Mono for anything fixed-width, so monospaced text in
+KDE apps agrees with kitty — the terminal panel's own font comes from the
+generated Konsole profile, not from `fixed=`. `cantarell-fonts` is this repo's
+package; the mono font is the dotfiles', installed before this repo ever runs.
 
 **Kvantum overrules all of it**, because it colours widgets from its own SVG
 rather than from any palette. So the theme is generated too: `kvantum-theme.*.in`
@@ -737,13 +746,19 @@ are the HyDE wallbash files with their eight crimson values replaced by tokens,
 mapped onto this repo's ramp **by lightness** (2, 24, 32, 39, 45, 75, 80, 90 →
 `root` … `fg_bright`). That keeps the design and changes only the hue, which is
 the point — the shapes were wanted, the colour was not. Greys and pure black are
-left alone; they are neutral in the original too.
+left alone; they are neutral in the original too. One deliberate departure: the
+original draws splitters and dock separators as nothing at all, which between
+two dark surfaces — Dolphin's view and its terminal panel — reads as one
+undivided surface, so the handle gets an interior: `overlay` at rest, the
+accent under the pointer. Kvantum draws dock separators through the same
+`[Splitter]` group as QSplitter handles, so one element covers both.
 
-**Three of these are merged, not written.** `kdeglobals`, `kvantum.kvconfig` and
-the qt*ct configs are live files their own applications write to — file-dialog
-geometry, wallet settings, whatever Kvantum Manager last did. `merge_ini()`
-replaces only the keys a template names. Merged keys are sorted so a fresh
-machine writes the same file twice.
+**Most of these are merged, not written.** `kdeglobals`, `kvantum.kvconfig`,
+the qt*ct configs, `konsolerc`, `dolphinrc` and the Konsole profile are live
+files their own applications write to — file-dialog geometry, wallet settings,
+whatever Kvantum Manager last did. `merge_ini()` replaces only the keys a
+template names. Merged keys are sorted so a fresh machine writes the same file
+twice.
 
 **Negative, Neutral and Positive stay fixed**, like kitty's ANSI colours and
 nvim's syntax hues: an error, a warning and a success have to be distinguishable
@@ -753,6 +768,17 @@ from each other, which three steps of one violet cannot manage.
 `look.icon_theme` names one — violet takes `Tela-circle-purple`, slate
 `Tela-circle-grey`. A rice that names none keeps whatever is set, like the
 wallpaper.
+
+**Dolphin's terminal panel is Konsole, themed through its default profile.**
+The konsolepart it loads has no profile UI of its own: it reads `konsolerc`'s
+`DefaultProfile`, so `qt/konsole-*.in` generate the colour scheme, the profile
+that names it and sets the terminal font, and the konsolerc keys that make that
+profile the default — into `$XDG_DATA_HOME/konsole/`, which is where Konsole
+keeps schemes and profiles and the reason `render-theme.lua` knows that
+variable. The scheme splits exactly the way kitty does: chrome from the rice,
+the sixteen ANSI colours copied from the dotfiles' `kitty/theme.conf` as fixed
+literals, kept in step by hand — the panel and kitty should print the same
+colours. Konsole itself is installed for the part; kitty stays the terminal.
 
 **Dolphin's layout is a script, because it cannot be a config file.**
 `dolphin-layout.sh` narrows the right dock and gives the height to Places. The

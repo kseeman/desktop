@@ -1,0 +1,11 @@
+# Merged into dolphinrc, which Dolphin owns and rewrites -- view modes, window
+# state, panel sizes. Only the key below is pinned.
+#
+# The scheme name has to be here as well as in kdeglobals, for the reason
+# kdeglobals.in gives: an application-level name left behind outranks the
+# global one. Dolphin writes one whenever a scheme is picked in its own
+# settings menu, so without this a one-off experiment there sticks across
+# every later rice.
+
+[UiSettings]
+ColorScheme=rice

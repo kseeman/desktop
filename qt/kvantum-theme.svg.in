@@ -250,6 +250,9 @@
    <path style="fill:#bebebe" d="m 226.9643,696.0357 c 0,1.0848 -0.87944,1.9643 -1.96429,1.9643 -1.08484,0 -1.96428,-0.8795 -1.96428,-1.9643 0,-1.0849 0.87944,-1.9643 1.96428,-1.9643 1.08485,0 1.96429,0.8794 1.96429,1.9643 z"/>
   </g>
  </g>
+ <rect id="splitter-normal" style="fill:@overlay@" width="10" height="10" x="340" y="90"/>
+ <rect id="splitter-focused" style="fill:@accent@" width="10" height="10" x="352" y="90"/>
+ <use id="splitter-pressed" width="450" height="1380" x="0" y="0" transform="translate(24,0)" xlink:href="#splitter-focused"/>
  <path id="resize-grip-normal" style="opacity:0.00100002;fill:#b4b4b4" d="m 371.00039,90.896008 v 20.000002 h -20 z"/>
  <use id="resize-grip-focused" width="450" height="1380" x="0" y="0" transform="translate(50)" xlink:href="#resize-grip-normal"/>
  <g id="spin-normal-topright" transform="matrix(0.44036669,0,0,1.2307681,1024.3509,-687.15795)">
