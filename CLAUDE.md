@@ -746,7 +746,12 @@ are the HyDE wallbash files with their eight crimson values replaced by tokens,
 mapped onto this repo's ramp **by lightness** (2, 24, 32, 39, 45, 75, 80, 90 →
 `root` … `fg_bright`). That keeps the design and changes only the hue, which is
 the point — the shapes were wanted, the colour was not. Greys and pure black are
-left alone; they are neutral in the original too.
+left alone; they are neutral in the original too. One deliberate departure: the
+original draws splitters and dock separators as nothing at all, which between
+two dark surfaces — Dolphin's view and its terminal panel — reads as one
+undivided surface, so the handle gets an interior: `overlay` at rest, the
+accent under the pointer. Kvantum draws dock separators through the same
+`[Splitter]` group as QSplitter handles, so one element covers both.
 
 **Most of these are merged, not written.** `kdeglobals`, `kvantum.kvconfig`,
 the qt*ct configs, `konsolerc`, `dolphinrc` and the Konsole profile are live
