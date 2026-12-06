@@ -1,0 +1,48 @@
+# noctalia-greeter admin config, rendered from lib/palette.lua -- the login
+# screen follows the rice the way every other generated consumer does.
+#
+# The greeter never rewrites this file, so unlike kdeglobals it is generated
+# whole rather than merged, and the non-colour settings live here too: the
+# pinned session default (CachyOS ships one naming its own Hyprland session,
+# and a pinned default overrides the greeter's remembered last choice -- so it
+# has to be pinned to *this* repo's entry, not merely removed) and the PAM
+# setting the package shipped.
+#
+# The rendered output lands in $THEME_DIR, which the greeter cannot read: it
+# runs as root before any login, from /var/lib/noctalia-greeter/greeter.toml.
+# install.sh copies it there with sudo, and rice.sh prints the copy command
+# after a switch -- the one consumer where applying the theme needs root.
+
+[appearance]
+# "Synced" takes every colour from the palette table below; the alternative
+# schemes are noctalia's own curated identities.
+scheme = "Synced"
+
+# Complete palette: all 16 keys must be present or the table is ignored.
+[appearance.palette]
+primary = "@accent@"
+on_primary = "@root@"
+secondary = "@accent_deep@"
+on_secondary = "@fg_bright@"
+tertiary = "@muted@"
+on_tertiary = "@fg_bright@"
+# Fixed rather than from the ramp, like kdeglobals' Negative: a failed login
+# has to read as an error, which three steps of one hue cannot signal.
+error = "#FD4663"
+on_error = "@root@"
+surface = "@root@"
+on_surface = "@fg_bright@"
+surface_variant = "@base@"
+on_surface_variant = "@fg_muted@"
+outline = "@overlay@"
+shadow = "@root@"
+hover = "@accent@"
+on_hover = "@root@"
+
+[auth]
+allow_empty_password = true
+
+[session]
+# The Name= of session/hyprland-dotfiles.desktop.in, exactly as the picker
+# shows it. Renaming the session entry means renaming it here too.
+default = "Hyprland (dotfiles)"
