@@ -30,6 +30,10 @@ uv
 # --restore-from depends on it, and base CachyOS does not guarantee it.
 rsync
 
+# Mounts the encrypted vaults under ~/.vaults, which --restore-from puts back
+# as ciphertext; the password is the only key.
+gocryptfs
+
 # Games. Lutris carries the FFXI and Battle.net installs under ~/Games; their
 # data and the Lutris state come back via --restore-from, not from a manifest.
 lutris
