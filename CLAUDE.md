@@ -193,14 +193,18 @@ uwsm: error: unrecognized arguments: --config /home/…/init.lua
 
 uwsm then exits before Hyprland is ever reached, and the display manager returns to the greeter — which presents as a failed login, not a malformed command. HyDE's own entry needs no `--` only because a Desktop Entry ID takes no trailing options.
 
-**Nothing makes it the default, and nothing needs to.** sddm's
-`RememberLastSession` defaults to true, so it preselects whatever was last used
-successfully — choose this session once and every later login lands on it. There
-is no sddm key for "preselect without autologin": `[Autologin] Session=` turns
-autologin *on*, and the last-session value lives in `/var/lib/sddm/state.conf`,
-which sddm owns and rewrites at every login. Pre-seeding that would be
-overwritten and buy nothing. Picking it once at the greeter kept the switch reversible while HyDE was still
-installed; now it is simply the session that was last used.
+**The login screen is greetd running noctalia-greeter, and the default is
+pinned.** The machine ran sddm in a previous life — `RememberLastSession`
+preselected whatever was last used, so nothing needed to make this session the
+default. noctalia-greeter remembers the last choice too, but CachyOS ships
+`/var/lib/noctalia-greeter/greeter.toml` with `[session] default` naming its
+own Hyprland session, and a pinned default *overrides* the remembered one at
+every login. So the generated `greeter.toml` pins `default = "Hyprland
+(dotfiles)"` — the entry's exact `Name=`, which means renaming the session
+entry means changing `greeter.toml.in` to match. The same file carries the
+greeter's palette (see **Generated configs**); the state dir is root-owned,
+so `install.sh` copies the rendered file there with sudo, and `rice.sh` prints
+that command after a switch rather than prompting for a password mid-switch.
 
 **`uninstall.sh` removes the entry**, and that matters more than it sounds.
 It is installed with `sudo` into `/usr/share/wayland-sessions/`, outside every
@@ -687,11 +691,23 @@ that way, because the bar's colour path is fixed inside the vendored code.
 | `hyprlock.conf.in` | `$THEME_DIR/hyprlock.conf` |
 | `wlogout/style.css.in` | `$THEME_DIR/wlogout.css` |
 | `quickshell/pill-colors.json.in` | `$XDG_CACHE_HOME/ricelin/colors.json` |
+| `greeter.toml.in` | `$THEME_DIR/greeter.toml` |
 
 `$THEME_DIR` is `$XDG_CACHE_HOME/dotfiles/theme/`. The pill's path is fixed by
 the vendored code, which is why that one output sits elsewhere; its template
 still lives *beside* the vendored tree rather than in it, so that copy stays
 verbatim.
+
+**The greeter's output is rendered here and read from somewhere else.** The
+login screen runs as root before any login, from
+`/var/lib/noctalia-greeter/greeter.toml`, which the render cannot write. The
+copy is a deliberate manual step: `install.sh` does it with sudo (keeping the
+packaged original once as `greeter.toml.bak`), and `rice.sh switch` prints the
+command instead of prompting mid-switch — so the login screen keeps the
+previous rice's colours until it is run. The template also pins the session
+default and is generated whole rather than merged, because the greeter never
+writes the file; its fixed error red is the kdeglobals Negative reasoning
+again.
 
 Two substitution forms: `@name@` is CSS hex, `@name:bare@` drops the leading `#`
 for hyprlang's `rgba()`. **Substitution is textual and covers the whole file,

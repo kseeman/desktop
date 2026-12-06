@@ -299,6 +299,13 @@ local BASE = {
     -- onto base46's names.
     { src = "nvim.lua.in", out = "$THEME_DIR/nvim.lua" },
 
+    -- The login screen (greetd running noctalia-greeter). Rendered into the
+    -- cache like everything else; the copy the greeter actually reads is
+    -- /var/lib/noctalia-greeter/greeter.toml, root-owned and unreadable from
+    -- here, so this render cannot apply itself. install.sh copies it with
+    -- sudo, and rice.sh prints the command after a switch.
+    { src = "greeter.toml.in", out = "$THEME_DIR/greeter.toml" },
+
     -- Qt, in four parts, because Qt theming is in four places.
     --
     -- Kvantum draws the widgets and takes its colours from its own theme rather

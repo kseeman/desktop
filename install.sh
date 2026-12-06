@@ -228,6 +228,46 @@ install_theme() {
     run "lua '$render' --verbose"
 }
 
+# The one generated consumer root owns. The greeter runs before any login, so
+# it reads /var/lib/noctalia-greeter/greeter.toml rather than anything under
+# $HOME -- render-theme.lua writes the cache copy, and this puts it where the
+# greeter looks. Skipped entirely on a machine without noctalia-greeter.
+#
+# The packaged original is kept once as greeter.toml.bak. After that the live
+# file is a previous render and is simply replaced -- the same contract as
+# every other rendered output, with the copy made explicit because root owns
+# the destination.
+GREETER_DIR="/var/lib/noctalia-greeter"
+
+install_greeter_config() {
+    local rendered="${XDG_CACHE_HOME:-$HOME/.cache}/dotfiles/theme/greeter.toml"
+
+    [[ -d "$GREETER_DIR" ]] || return 0
+
+    info "Installing the login screen theme..."
+
+    if [[ "$DRY_RUN" == true ]]; then
+        echo "[dry-run] install $rendered -> $GREETER_DIR/greeter.toml"
+        return 0
+    fi
+
+    # install_theme just rendered it; missing means that step was skipped.
+    if [[ ! -f "$rendered" ]]; then
+        echo "    No rendered greeter.toml; skipping the login screen."
+        return 0
+    fi
+
+    # The state dir is root-only, so even the existence checks need sudo.
+    if sudo test -f "$GREETER_DIR/greeter.toml" \
+        && ! sudo test -f "$GREETER_DIR/greeter.toml.bak"; then
+        sudo cp "$GREETER_DIR/greeter.toml" "$GREETER_DIR/greeter.toml.bak"
+    fi
+
+    sudo install -m 644 "$rendered" "$GREETER_DIR/greeter.toml"
+
+    echo "    Applies the next time the greeter appears."
+}
+
 # The bar ignores generated colours entirely while paletteMode is "static",
 # which is its default, so this has to run once before the colours mean
 # anything. Idempotent, so it simply runs every install.
@@ -288,8 +328,10 @@ install_hypr_configs
 
 install_desktop_session
 
-# All three write generated files outside the repo.
+# These write generated files outside the repo.
 install_theme
+
+install_greeter_config
 
 install_pill_flags
 
